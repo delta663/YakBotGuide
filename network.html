@@ -17,11 +17,11 @@
 <details class="sub" hidden><summary class="selected">คู่มือระบบ</summary><div class="dropdown"><a href="network.html" data-guide-system="2" hidden aria-current="page">ตรวจเครือข่าย</a>
 <a href="monitor.html" data-guide-system="4" hidden>มอนิเตอร์และแจ้งเตือน</a>
 <a href="exchange.html" data-guide-system="5" hidden>อัตราแลกเปลี่ยน</a>
-<a href="oil.html" data-guide-system="6" hidden>ราคาน้ำมัน PTT</a>
+<a href="oil.html" data-guide-system="6" hidden>ราคาน้ำมัน</a>
 <a href="gold.html" data-guide-system="7" hidden>ราคาทองสมาคมฯ</a>
 <a href="gold-hsh.html" data-guide-system="8" hidden>ราคาทองฮั่วเซ่งเฮง</a>
 <a href="players.html" data-guide-system="9" hidden>ประกาศผู้เล่น</a></div></details>
-<a href="help.html">แก้ปัญหา</a>
+<a href="help.html">การแก้ปัญหา</a>
 <a href="contact.html">ติดต่อผู้ดูแลบอท</a>
 <a href="credits.html">เครดิต</a></nav></details></div></header>
 <img class="banner" src="banner.png" alt="แบนเนอร์ YakBot">
@@ -29,25 +29,58 @@
 <details class="sub" hidden><summary class="selected">คู่มือระบบ</summary><div class="dropdown"><a href="network.html" data-guide-system="2" hidden aria-current="page">ตรวจเครือข่าย</a>
 <a href="monitor.html" data-guide-system="4" hidden>มอนิเตอร์และแจ้งเตือน</a>
 <a href="exchange.html" data-guide-system="5" hidden>อัตราแลกเปลี่ยน</a>
-<a href="oil.html" data-guide-system="6" hidden>ราคาน้ำมัน PTT</a>
+<a href="oil.html" data-guide-system="6" hidden>ราคาน้ำมัน</a>
 <a href="gold.html" data-guide-system="7" hidden>ราคาทองสมาคมฯ</a>
 <a href="gold-hsh.html" data-guide-system="8" hidden>ราคาทองฮั่วเซ่งเฮง</a>
 <a href="players.html" data-guide-system="9" hidden>ประกาศผู้เล่น</a></div></details>
-<a href="help.html">แก้ปัญหา</a>
+<a href="help.html">การแก้ปัญหา</a>
 <a href="contact.html">ติดต่อผู้ดูแลบอท</a>
 <a href="credits.html">เครดิต</a></nav>
 <aside id="guide-status" class="guide-status" aria-live="polite">
 <p align="center">ใช้คำสั่ง /guide ในเซิร์ฟเวอร์ Discord แล้วกดลิงก์ เพื่อดูคู่มือ YakBot สำหรับเซิร์ฟเวอร์ของคุณ</p>
-<button type="button" hidden>เปลี่ยนเซิร์ฟเวอร์</button>
 <noscript>เปิด JavaScript ในเบราว์เซอร์เพื่อตรวจลิงก์และแสดงคู่มือ</noscript>
 </aside>
 <main id="content" data-guide-system="2" hidden>
-<p class="eyebrow">ไม่เปิดเป็นสาธารณะ</p>
 <h1>ตรวจเครือข่าย</h1>
-<p>ทดสอบการเชื่อมต่อจากฝั่งบอท</p>
-<h2>วิธีใช้งาน</h2><ol>
-<li>ใช้ <code>/network-check-ping</code> สำหรับ ICMP หรือ <code>/network-check-tcp</code> แล้วระบุโฮสต์และพอร์ต เช่น 443</li>
-<li>ใช้ <code>/network-check-http</code> เพื่อตรวจ HTTP หรือ <code>/network-check-web</code> พร้อม URL เต็มเพื่อดูผล DNS, TCP, TLS และ HTTP ทีละขั้น</li>
-<li>อ่านผลในข้อความตอบกลับที่เห็นเฉพาะผู้สั่ง</li></ol>
+<p>ระบบตรวจสอบเครือข่าย เป็นการทดสอบการเชื่อมต่อจากฝั่งบอท ไปยังปลายทางที่ระบุ</p>
+<hr>
+
+<h2>คำสั่งทั้งหมดของระบบ</h2>
+<ul>
+<li><code>/network-check-ping</code></li>
+<li><code>/network-check-tcp</code></li>
+<li><code>/network-check-http</code></li>
+<li><code>/network-check-web</code></li>
+</ul>
+
+<hr>
+
+<h2>วิธีใช้งาน</h2>
+<p>เลือกใช้แต่ละคำสั่งได้ตามวัตถุประสงค์ ผลตรวจมาจากเครื่องที่รันบอท และข้อความตอบกลับจะเห็นเฉพาะผู้ใช้คำสั่งเท่านั้น</p>
+<ol>
+<li><strong>การตรวจสอบด้วย Ping</strong> ใช้คำสั่ง <code>/network-check-ping</code> แล้วระบุข้อมูลต่อไปนี้
+    <ul>
+        <li><strong>target</strong> — IP หรือชื่อโฮสต์ เช่น <code>8.8.8.8</code> หรือ <code>example.com</code></li>
+    </ul>
+</li>
+<li><strong>การตรวจสอบพอร์ต TCP</strong> ใช้คำสั่ง <code>/network-check-tcp</code> แล้วระบุข้อมูลต่อไปนี้
+    <ul>
+        <li><strong>host</strong> — IP หรือชื่อโฮสต์ เช่น <code>example.com</code></li>
+        <li><strong>port</strong> — หมายเลขพอร์ต 1–65535 เช่น <code>443</code></li>
+    </ul>
+</li>
+<li><strong>การตรวจสอบ HTTP/HTTPS</strong> ใช้คำสั่ง <code>/network-check-http</code> แล้วระบุข้อมูลต่อไปนี้
+    <ul>
+        <li><strong>url</strong> — URL เต็มที่ขึ้นต้นด้วย http:// หรือ https:// เช่น <code>https://example.com</code></li>
+    </ul>
+</li>
+<li><strong>การตรวจสอบเว็บไซต์ทีละขั้น</strong> ใช้คำสั่ง <code>/network-check-web</code> แล้วระบุข้อมูลต่อไปนี้
+    <ul>
+        <li><strong>url</strong> — URL เต็มที่ขึ้นต้นด้วย http:// หรือ https:// เช่น <code>https://example.com</code></li>
+    </ul>
+    <p>แสดงผล DNS, TCP, TLS สำหรับ HTTPS และ HTTP ทีละขั้น เพื่อช่วยตรวจสอบว่าปัญหาเกิดที่ขั้นตอนใด</p>
+</li>
+</ol>
+<hr>
 </main><footer align="center">YakBot 1.0</footer>
 </body></html>

@@ -17,11 +17,11 @@
 <details class="sub" hidden><summary class="selected">คู่มือระบบ</summary><div class="dropdown"><a href="network.html" data-guide-system="2" hidden>ตรวจเครือข่าย</a>
 <a href="monitor.html" data-guide-system="4" hidden>มอนิเตอร์และแจ้งเตือน</a>
 <a href="exchange.html" data-guide-system="5" hidden>อัตราแลกเปลี่ยน</a>
-<a href="oil.html" data-guide-system="6" hidden>ราคาน้ำมัน PTT</a>
+<a href="oil.html" data-guide-system="6" hidden>ราคาน้ำมัน</a>
 <a href="gold.html" data-guide-system="7" hidden>ราคาทองสมาคมฯ</a>
 <a href="gold-hsh.html" data-guide-system="8" hidden>ราคาทองฮั่วเซ่งเฮง</a>
 <a href="players.html" data-guide-system="9" hidden aria-current="page">ประกาศผู้เล่น</a></div></details>
-<a href="help.html">แก้ปัญหา</a>
+<a href="help.html">การแก้ปัญหา</a>
 <a href="contact.html">ติดต่อผู้ดูแลบอท</a>
 <a href="credits.html">เครดิต</a></nav></details></div></header>
 <img class="banner" src="banner.png" alt="แบนเนอร์ YakBot">
@@ -29,25 +29,54 @@
 <details class="sub" hidden><summary class="selected">คู่มือระบบ</summary><div class="dropdown"><a href="network.html" data-guide-system="2" hidden>ตรวจเครือข่าย</a>
 <a href="monitor.html" data-guide-system="4" hidden>มอนิเตอร์และแจ้งเตือน</a>
 <a href="exchange.html" data-guide-system="5" hidden>อัตราแลกเปลี่ยน</a>
-<a href="oil.html" data-guide-system="6" hidden>ราคาน้ำมัน PTT</a>
+<a href="oil.html" data-guide-system="6" hidden>ราคาน้ำมัน</a>
 <a href="gold.html" data-guide-system="7" hidden>ราคาทองสมาคมฯ</a>
 <a href="gold-hsh.html" data-guide-system="8" hidden>ราคาทองฮั่วเซ่งเฮง</a>
 <a href="players.html" data-guide-system="9" hidden aria-current="page">ประกาศผู้เล่น</a></div></details>
-<a href="help.html">แก้ปัญหา</a>
+<a href="help.html">การแก้ปัญหา</a>
 <a href="contact.html">ติดต่อผู้ดูแลบอท</a>
 <a href="credits.html">เครดิต</a></nav>
 <aside id="guide-status" class="guide-status" aria-live="polite">
 <p align="center">ใช้คำสั่ง /guide ในเซิร์ฟเวอร์ Discord แล้วกดลิงก์ เพื่อดูคู่มือ YakBot สำหรับเซิร์ฟเวอร์ของคุณ</p>
-<button type="button" hidden>เปลี่ยนเซิร์ฟเวอร์</button>
 <noscript>เปิด JavaScript ในเบราว์เซอร์เพื่อตรวจลิงก์และแสดงคู่มือ</noscript>
 </aside>
 <main id="content" data-guide-system="9" hidden>
-<p class="eyebrow">ไม่เปิดเป็นสาธารณะ</p>
 <h1>ประกาศผู้เล่น</h1>
-<p>ส่งประกาศเตือน แบน หรือปลดแบนผู้เล่นให้สมาชิกในช่องเห็น</p>
-<h2>วิธีใช้งาน</h2><ol>
-<li>ใช้ <code>/configure-player-notice</code> เลือกช่องประกาศ</li>
-<li>เปิด <code>/player-notice</code> เลือกประเภทประกาศ กรอกชื่อผู้เล่นและรายละเอียด แล้วส่งฟอร์ม</li>
-<li>ตรวจโพสต์ใหม่ในช่องประกาศ หากต้องการให้การแบนหรือปลดแบนมีผลในเกม ให้ดำเนินการในเกมด้วย</li></ol>
+<p>ระบบประกาศผู้เล่น เป็นระบบสำหรับส่งประกาศเตือน แบน หรือปลดแบนผู้เล่นให้สมาชิกในช่องเห็น</p>
+<hr>
+<h2>คำสั่งทั้งหมดของระบบ</h2>
+<ul>
+<li><code>/configure-player-notice</code></li>
+<li><code>/player-notice</code></li>
+</ul>
+<hr>
+
+<h2>วิธีใช้งาน</h2>
+<ol>
+<li><strong>การตั้งช่องประกาศ</strong> ใช้คำสั่ง <code>/configure-player-notice</code> แล้วเลือกข้อมูลต่อไปนี้
+    <ul>
+<li><strong>channel</strong> เลือกช่องสำหรับส่งประกาศเกี่ยวกับผู้เล่น</li>
+    </ul>
+</li>
+<li><strong>การสร้างประกาศ</strong> ใช้คำสั่ง <code>/player-notice</code> แล้วกรอกข้อมูลในแบบฟอร์มต่อไปนี้
+    <ul>
+<li><strong>ประเภทประกาศ</strong> เลือก Player Warned สำหรับเตือน, Player Banned สำหรับแบน หรือ Player Unbanned สำหรับปลดแบน</li>
+<li><strong>Player</strong> ชื่อผู้เล่นที่ต้องการประกาศ เป็นช่องที่ต้องกรอก</li>
+<li><strong>ID</strong> รหัสผู้เล่น หากมี</li>
+<li><strong>Reason</strong> เหตุผลหรือรายละเอียดเพิ่มเติม หากมี</li>
+<li><strong>Duration</strong> ระยะเวลาแบน เช่น 7 วัน หรือ ถาวร หากต้องการระบุ โดยข้อมูลนี้จะแสดงในประกาศประเภท Player Banned เท่านั้น</li>
+    </ul>
+    <p>ตรวจข้อมูลให้ถูกต้องก่อนส่งแบบฟอร์ม บอทจะส่งประกาศไปยังช่องที่ตั้งไว้</p>
+</li>
+<li><strong>การเปลี่ยนช่องประกาศ</strong> ใช้คำสั่ง <code>/configure-player-notice</code> อีกครั้ง แล้วเลือกข้อมูลต่อไปนี้
+    <ul>
+<li><strong>channel</strong> เลือกช่องใหม่สำหรับส่งประกาศครั้งต่อไป</li>
+<li>ประกาศที่ส่งไปแล้วจะยังอยู่ในช่องเดิม</li>
+    </ul>
+</li>
+<li><strong>การดูประกาศ</strong> กดลิงก์ดูโพสต์ที่บอทตอบกลับหลังส่งแบบฟอร์มสำเร็จ หรือเปิดช่องประกาศที่ตั้งไว้</li>
+</ol>
+<p>ระบบนี้ใช้ส่งประกาศเท่านั้น หากต้องการให้การแบนหรือปลดแบนมีผลในเกม ให้ดำเนินการในเกมด้วย</p>
+<hr>
 </main><footer align="center">YakBot 1.0</footer>
 </body></html>

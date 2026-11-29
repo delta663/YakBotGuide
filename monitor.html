@@ -17,11 +17,11 @@
 <details class="sub" hidden><summary class="selected">คู่มือระบบ</summary><div class="dropdown"><a href="network.html" data-guide-system="2" hidden>ตรวจเครือข่าย</a>
 <a href="monitor.html" data-guide-system="4" hidden aria-current="page">มอนิเตอร์และแจ้งเตือน</a>
 <a href="exchange.html" data-guide-system="5" hidden>อัตราแลกเปลี่ยน</a>
-<a href="oil.html" data-guide-system="6" hidden>ราคาน้ำมัน PTT</a>
+<a href="oil.html" data-guide-system="6" hidden>ราคาน้ำมัน</a>
 <a href="gold.html" data-guide-system="7" hidden>ราคาทองสมาคมฯ</a>
 <a href="gold-hsh.html" data-guide-system="8" hidden>ราคาทองฮั่วเซ่งเฮง</a>
 <a href="players.html" data-guide-system="9" hidden>ประกาศผู้เล่น</a></div></details>
-<a href="help.html">แก้ปัญหา</a>
+<a href="help.html">การแก้ปัญหา</a>
 <a href="contact.html">ติดต่อผู้ดูแลบอท</a>
 <a href="credits.html">เครดิต</a></nav></details></div></header>
 <img class="banner" src="banner.png" alt="แบนเนอร์ YakBot">
@@ -29,25 +29,101 @@
 <details class="sub" hidden><summary class="selected">คู่มือระบบ</summary><div class="dropdown"><a href="network.html" data-guide-system="2" hidden>ตรวจเครือข่าย</a>
 <a href="monitor.html" data-guide-system="4" hidden aria-current="page">มอนิเตอร์และแจ้งเตือน</a>
 <a href="exchange.html" data-guide-system="5" hidden>อัตราแลกเปลี่ยน</a>
-<a href="oil.html" data-guide-system="6" hidden>ราคาน้ำมัน PTT</a>
+<a href="oil.html" data-guide-system="6" hidden>ราคาน้ำมัน</a>
 <a href="gold.html" data-guide-system="7" hidden>ราคาทองสมาคมฯ</a>
 <a href="gold-hsh.html" data-guide-system="8" hidden>ราคาทองฮั่วเซ่งเฮง</a>
 <a href="players.html" data-guide-system="9" hidden>ประกาศผู้เล่น</a></div></details>
-<a href="help.html">แก้ปัญหา</a>
+<a href="help.html">การแก้ปัญหา</a>
 <a href="contact.html">ติดต่อผู้ดูแลบอท</a>
 <a href="credits.html">เครดิต</a></nav>
 <aside id="guide-status" class="guide-status" aria-live="polite">
 <p align="center">ใช้คำสั่ง /guide ในเซิร์ฟเวอร์ Discord แล้วกดลิงก์ เพื่อดูคู่มือ YakBot สำหรับเซิร์ฟเวอร์ของคุณ</p>
-<button type="button" hidden>เปลี่ยนเซิร์ฟเวอร์</button>
 <noscript>เปิด JavaScript ในเบราว์เซอร์เพื่อตรวจลิงก์และแสดงคู่มือ</noscript>
 </aside>
 <main id="content" data-guide-system="4" hidden>
-<p class="eyebrow">ระบบเปิดให้เซิร์ฟเวอร์ใหม่</p>
 <h1>มอนิเตอร์และแจ้งเตือน</h1>
-<p>ติดตามสถานะเว็บไซต์หรือโฮสต์ต่อเนื่อง และแจ้งเมื่อสถานะเปลี่ยน</p>
+<p>ระบบมอนิเตอร์และแจ้งเตือน เป็นการติดตามสถานะการเชื่อมต่อจากฝั่งบอท กับเว็บไซต์หรือโฮสต์ต่อเนื่อง และแจ้งเมื่อสถานะเปลี่ยน</p>
+<hr>
+
+<h2>คำสั่งทั้งหมดของระบบ</h2>
+<ul>
+<li><code>/add-monitor-post</code></li>
+<li><code>/add-monitor-target-http</code></li>
+<li><code>/add-monitor-target-tcp</code></li>
+<li><code>/add-monitor-target-icmp</code></li>
+<li><code>/list-monitor-post</code></li>
+<li><code>/detail-monitor-post</code></li>
+<li><code>/update-monitor-post</code></li>
+<li><code>/remove-monitor-target</code></li>
+<li><code>/remove-monitor-post</code></li>
+</ul>
+
+<hr>
+
 <h2>วิธีใช้งาน</h2><ol>
-<li>ใช้ <code>/add-monitor-post</code> เลือกช่องโพสต์ ช่องแจ้งเตือน และเปิดหรือพักการแจ้งเตือน</li>
-<li>เลือก <code>/add-monitor-target-http</code>, <code>/add-monitor-target-tcp</code> หรือ <code>/add-monitor-target-icmp</code> แล้วเลือก Post ID ในฟอร์ม กรอก Target ID ชื่อที่แสดง และปลายทาง บอทจะทดสอบก่อนบันทึก</li>
-<li>ใช้ <code>/detail-monitor-post</code> ดูผล หรือ <code>/update-monitor-post</code> ย้ายช่อง ใช้ <code>/remove-monitor-target</code> เพื่อลบปลายทางเดียว การใช้ <code>/remove-monitor-post</code> จะลบทั้งโพสต์และเป้าหมายภายใน</li></ol>
+<li><strong>การสร้างโพสต์หลัก</strong> ใช้คำสั่ง <code>/add-monitor-post</code> แล้วเลือกข้อมูลต่อไปนี้
+    <ul>
+        <li><strong>post-channel</strong> เลือกช่องสำหรับแสดงโพสต์ </li>
+        <li><strong>notification-channel</strong> เลือกช่องสำหรับแจ้งเตือน</li>
+        <li><strong>notification</strong> เลือก True เพื่อเปิดแจ้งเตือน หรือ False เพื่อปิดแจ้งเตือน</li>
+    </ul>
+</li>
+<li><strong>การสร้างเป้าหมายที่ต้องการตรวจสอบ</strong>
+    <ul>
+        <li><strong>การเพิ่มเป้าหมาย HTTP</strong> ใช้คำสั่ง <code>/add-monitor-target-http</code> แล้วกรอกข้อมูลในแบบฟอร์ม ประกอบด้วย
+            <ul>
+                <li><strong>Post ID</strong> เลือกหรือกรอก Post ID ที่ได้รับจากข้อ 1</li>
+                <li><strong>Target ID</strong> รหัสประจำตัว เช่น Http-01</li>
+                <li><strong>ชื่อที่แสดง</strong> ชื่อที่ต้องการให้แสดงในโพสต์ เช่น เว็บไซต์หลัก</li>
+                <li><strong>URL</strong> เป้าหมายที่ต้องการตรวจสอบ เช่น https://www.google.co.th</li>
+            </ul></li>
+        <li><strong>การเพิ่มเป้าหมาย TCP</strong> ใช้คำสั่ง <code>/add-monitor-target-tcp</code> แล้วกรอกข้อมูลในแบบฟอร์ม ประกอบด้วย
+            <ul>
+                <li><strong>Post ID</strong> เลือกหรือกรอก Post ID ที่ได้รับจากข้อ 1</li>
+                <li><strong>Target ID</strong> รหัสประจำตัว เช่น Tcp-01</li>
+                <li><strong>ชื่อที่แสดง</strong> ชื่อที่ต้องการให้แสดงในโพสต์ เช่น เว็บไซต์หลัก</li>
+                <li><strong>Host</strong> ชื่อโฮสต์หรือไอพี เช่น 8.8.8.8</li>
+                <li><strong>Port</strong> หมายเลขพอร์ต 1-65535 เช่น 443</li>
+            </ul></li>
+        <li><strong>การเพิ่มเป้าหมาย ICMP</strong> ใช้คำสั่ง <code>/add-monitor-target-icmp</code> แล้วกรอกข้อมูลในแบบฟอร์ม ประกอบด้วย
+            <ul>
+                <li><strong>Post ID</strong> เลือกหรือกรอก Post ID ที่ได้รับจากข้อ 1</li>
+                <li><strong>Target ID</strong> รหัสประจำตัว เช่น Icmp-01</li>
+                <li><strong>ชื่อที่แสดง</strong> ชื่อที่ต้องการให้แสดงในโพสต์ เช่น เว็บไซต์หลัก</li>
+                <li><strong>IP หรือชื่อโฮสต์</strong> ปลายทางที่ต้องการปิง เช่น 1.1.1.1 หรือ example.com</li>
+            </ul></li>
+    </ul>
+
+</li>
+<li><strong>การแก้ไขโพสต์</strong> ใช้คำสั่ง <code>/update-monitor-post</code> แล้วเลือกข้อมูลต่อไปนี้
+    <ul>
+        <li><strong>id</strong> เลือก Post ID ของโพสต์ที่ต้องการแก้ไข</li>
+        <li><strong>post-channel</strong> เลือกช่องสำหรับแสดงโพสต์ หากต้องการย้ายช่องให้เลือกช่องใหม่</li>
+        <li><strong>notification-channel</strong> เลือกช่องสำหรับแจ้งเตือน</li>
+        <li><strong>notification</strong> เลือก True เพื่อเปิดแจ้งเตือน หรือ False เพื่อปิดแจ้งเตือน</li>
+    </ul>
+</li>
+<li><strong>การลบเป้าหมาย</strong> ใช้คำสั่ง <code>/remove-monitor-target</code> แล้วเลือกข้อมูลต่อไปนี้
+    <ul>
+        <li><strong>post-id</strong> เลือก Post ID ของโพสต์ที่มีเป้าหมายที่ต้องการลบ</li>
+        <li><strong>target-id</strong> เลือก Target ID ของเป้าหมายที่ต้องการลบ</li>
+        <li>คำสั่งนี้ลบเฉพาะเป้าหมายที่เลือก โดยโพสต์และเป้าหมายอื่นยังคงอยู่</li>
+    </ul>
+</li>
+<li><strong>การลบโพสต์</strong> ใช้คำสั่ง <code>/remove-monitor-post</code>
+    <ul>
+        <li><strong>post-id</strong> เลือก Post ID ของโพสต์ที่ต้องการลบ</li>
+        <li>คำสั่งนี้ลบทั้งโพสต์และเป้าหมายภายใน หากบอทแจ้งว่าลบข้อความใน Discord ไม่สำเร็จ ให้แอดมินลบข้อความเดิมเอง</li>
+    </ul>
+</li>
+<li><strong>การดูรายการโพสต์</strong> ใช้คำสั่ง <code>/list-monitor-post</code> เพื่อดู Post ID ทั้งหมดของระบบมอนิเตอร์ในเซิร์ฟเวอร์</li>
+<li><strong>การดูรายละเอียดโพสต์</strong> ใช้คำสั่ง <code>/detail-monitor-post</code>
+    <ul>
+        <li><strong>post-id</strong> เลือก Post ID ของโพสต์ที่ต้องการดูรายละเอียด</li>
+        <li>แสดงช่องโพสต์ ช่องแจ้งเตือน สถานะเปิดหรือปิดแจ้งเตือน และชื่อกับ Target ID ของเป้าหมายในโพสต์</li>
+    </ul>
+</li>
+</ol>
+<hr>
 </main><footer align="center">YakBot 1.0</footer>
 </body></html>
