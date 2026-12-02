@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<title>โทรศัพท์ | YakBotGuide</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; background: #fbfaf4; color: #193d33; font: 18px/1.7 system-ui, Tahoma, sans-serif; }
+main { width: min(100% - 40px, 480px); margin: 12vh auto; text-align: center; }
+h1 { font-size: 28px; }
+#phone { font-size: 26px; overflow-wrap: anywhere; user-select: all; }
+#call { display: inline-block; padding: 12px 28px; background: #173c32; color: white; border-radius: 6px; text-decoration: none; }
+#call:focus-visible { outline: 3px solid #b78231; outline-offset: 4px; }
+[hidden] { display: none !important; }
+</style>
+<script src="call.js" defer></script>
+</head>
+<body>
+<main>
+<h1>โทรศัพท์</h1>
+<p id="status" role="status">กำลังตรวจสอบเบอร์โทรศัพท์…</p>
+<p id="phone" hidden></p>
+<a id="call" hidden>กดเพื่อโทร</a>
+<p id="hint" hidden>หากแอปโทรศัพท์ไม่เปิด ให้กดปุ่มด้านบน หรือคัดลอกเบอร์ไปโทรเอง หากยังเปิดไม่ได้ ให้เปิดหน้านี้ในเบราว์เซอร์ของเครื่อง</p>
+<noscript>โปรดเปิด JavaScript เพื่ออ่านเบอร์จากลิงก์ หรือกลับไปคัดลอกเบอร์ใน Discord เพื่อโทรเอง</noscript>
+</main>
+</body>
+</html>
